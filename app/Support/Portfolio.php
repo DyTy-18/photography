@@ -5,7 +5,8 @@ namespace App\Support;
 use Illuminate\Support\Collection;
 
 /**
- * Junta el inventario (resources/data/inventario.json) con las versiones web generadas
+ * Junta el inventario (resources/data/inventario.json), las fotos extra que no vienen del xlsx
+ * (resources/data/extra.json: rutas y testimonios), las versiones web generadas
  * (resources/data/photos.json) y el storyboard (config/story.php).
  */
 class Portfolio
@@ -15,6 +16,11 @@ class Portfolio
     public function __construct()
     {
         $inventario = collect(json_decode(file_get_contents(resource_path('data/inventario.json')), true))->keyBy('id');
+        // Las extra no van al archivo: se usan solo donde se piden por ID
+        $extra = collect(json_decode(file_get_contents(resource_path('data/extra.json')), true))
+            ->map(fn ($p) => $p + ['shot' => 'Terrestre', 'storyboard' => null, 'duplicate_of' => null, 'discard' => false, 'extra' => true])
+            ->keyBy('id');
+        $inventario = $inventario->merge($extra);
         $web = json_decode(@file_get_contents(resource_path('data/photos.json')) ?: '{}', true);
         $captions = config('story.captions');
         $peaks = config('story.peaks');
@@ -30,7 +36,7 @@ class Portfolio
                     'w' => $w['w'], 'h' => $w['h'], 'widths' => $w['widths'], 'color' => $w['color'],
                     'caption' => $caption,
                     'peak' => $peaks[$p['id']] ?? null,
-                    'alt' => trim($caption.', '.mb_strtolower($p['category']).($p['shot'] === 'Drone' ? ' (vista aérea)' : '')),
+                    'alt' => $p['alt'] ?? trim($caption.', '.mb_strtolower($p['category']).($p['shot'] === 'Drone' ? ' (vista aérea)' : '')),
                 ];
             });
     }
@@ -62,7 +68,7 @@ class Portfolio
     public function archive(): Collection
     {
         return $this->photos
-            ->filter(fn ($p) => ! $p['storyboard'] && ! $p['duplicate_of'] && ! $p['discard'])
+            ->filter(fn ($p) => ! $p['storyboard'] && ! $p['duplicate_of'] && ! $p['discard'] && empty($p['extra']))
             ->sortBy([['category', 'asc'], ['place', 'asc'], ['id', 'asc']])
             ->values();
     }

@@ -3,7 +3,7 @@
     $title = $abrir === 'a-medida' ? 'Ruta a medida por Bolivia · MarKual'
         : ($ruta ? "{$ruta['titulo']} · Rutas por Bolivia · MarKual" : 'Rutas por Bolivia · MarKual');
     $description = $ruta
-        ? "{$ruta['resumen']} {$ruta['duracion']}, nivel ".mb_strtolower($ruta['nivel']).'. Pide fechas y propuesta por WhatsApp.'
+        ? "{$ruta['resumen']} {$ruta['duracion']}".(($ruta['dificultad'] ?? null) ? ", dificultad {$ruta['dificultad']} de 5" : '').'. Pide fechas y propuesta por WhatsApp.'
         : 'Salar de Uyuni, Huayna Potosí, Sajama, la Amazonía y más. Rutas por Bolivia con el fotógrafo Marco. Pide fechas y propuesta por WhatsApp.';
 @endphp
 <!DOCTYPE html>
@@ -13,8 +13,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ $title }}</title>
     @include('partials.meta', [
-        'canonical' => $abrir ? route('rutas', $abrir) : route('rutas'),
-        'image' => $p->ogImage($ruta['foto'] ?? 'A079'),
+        // Las rutas en preparación son la misma lista con un popup: para Google cuentan como /rutas
+        'canonical' => route('rutas'),
+        'ogUrl' => $abrir ? route('rutas', $abrir) : route('rutas'),
+        'image' => $p->ogImage($ruta['foto'] ?? null ?: 'A079'),
     ])
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=hanken-grotesk:300,400,500&display=swap" rel="stylesheet"/>
@@ -27,8 +29,8 @@
 
     <div id="page">
 
-    <x-nav home="/" theme="light" actual="/rutas" :soloEscritorio="['/#archivo']" :links="[
-        '/' => 'Inicio', '/#archivo' => 'Archivo', '/rutas' => 'Rutas', '/#contacto' => 'Contacto',
+    <x-nav home="/" theme="light" actual="/rutas" :soloEscritorio="['/#ciudades', '/#archivo', '/#sobre-mi']" :links="[
+        '/#ciudades' => 'Viaje', '/rutas' => 'Rutas', '/#archivo' => 'Archivo', '/#sobre-mi' => 'Sobre mí', '/#contacto' => 'Contacto',
     ]" />
 
     <main>

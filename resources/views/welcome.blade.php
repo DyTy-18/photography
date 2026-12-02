@@ -15,13 +15,37 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>MarKual — Photography & Film</title>
+    <title>Fotografía y rutas por Bolivia · MarKual</title>
     @include('partials.meta', [
-        'title' => 'MarKual — Photography & Film',
-        'description' => 'Fotos y vídeo de viajes por Bolivia, Argentina y Chile, y rutas para recorrer Bolivia con Marco.',
+        'title' => 'Fotografía y rutas por Bolivia · MarKual',
+        'description' => 'Fotos y vídeo de viajes por Bolivia, Argentina y Chile. Salar de Uyuni, Huayna Potosí, Sajama y otras rutas para recorrer Bolivia con Marco.',
         'canonical' => url('/'),
         'image' => $p->ogImage($story['hero']['desktop']),
     ])
+    <script type="application/ld+json">{!! json_encode([
+        '@context' => 'https://schema.org',
+        '@graph' => [
+            [
+                '@type' => 'WebSite',
+                '@id' => url('/').'#web',
+                'url' => url('/'),
+                'name' => 'MarKual',
+                'inLanguage' => 'es',
+                'publisher' => ['@id' => url('/').'#marco'],
+            ],
+            [
+                '@type' => 'Person',
+                '@id' => url('/').'#marco',
+                'name' => 'Marco',
+                'alternateName' => 'markualko',
+                'jobTitle' => 'Fotógrafo de viajes',
+                'url' => url('/'),
+                'image' => url('/img/profile/foto_mark.jpeg'),
+                'sameAs' => ['https://www.instagram.com/markualko'],
+                'knowsAbout' => ['Fotografía de viajes', 'Vídeo', 'Montañismo', 'Bolivia'],
+            ],
+        ],
+    ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>
     <link rel="preconnect" href="https://fonts.bunny.net">
     <link href="https://fonts.bunny.net/css?family=hanken-grotesk:300,400,500&display=swap" rel="stylesheet"/>
     <link rel="preload" as="image" type="image/avif"
@@ -37,9 +61,9 @@
 
     <div id="page">
 
-    <!-- NAV: cambia de tinta según la banda que tiene debajo (data-nav) -->
-    <x-nav home="#inicio" theme="dark" :soloEscritorio="['#ciudades', '#sobre-mi']" :links="[
-        '#ciudades' => 'Viaje', '#archivo' => 'Archivo', '#experimenta' => 'Rutas', '#sobre-mi' => 'Sobre mí', '#contacto' => 'Contacto',
+    <!-- NAV: barra sólida del mockup v2; subraya la sección que se está viendo (nav.js) -->
+    <x-nav home="#inicio" :soloEscritorio="['#ciudades', '#sobre-mi']" :links="[
+        '#ciudades' => 'Viaje', '#experimenta' => 'Rutas', '#archivo' => 'Archivo', '#sobre-mi' => 'Sobre mí', '#contacto' => 'Contacto',
     ]" />
 
     <main>
@@ -59,13 +83,30 @@
                 </picture>
             </div>
             <canvas id="fog" data-intro-fog class="absolute inset-0 hidden size-full motion-ok:block" aria-hidden="true"></canvas>
-            {{-- Sombra para el titular: abajo a la izquierda, donde va el texto --}}
-            <div class="absolute inset-0 bg-[linear-gradient(to_top,rgb(12_12_11/.75)_0%,rgb(12_12_11/.15)_45%,transparent_70%),linear-gradient(to_bottom,rgb(12_12_11/.35)_0%,transparent_18%)]"></div>
+            {{-- Sombra para el texto: abajo a la izquierda, donde va; y arriba, para la barra --}}
+            <div class="absolute inset-0 bg-[linear-gradient(to_top,rgb(12_12_11/.8)_0%,rgb(12_12_11/.2)_50%,transparent_72%),linear-gradient(to_bottom,rgb(12_12_11/.35)_0%,transparent_18%)]"></div>
 
-            <h1 class="absolute bottom-0 left-0 max-w-[18ch] px-4 pb-10 text-[clamp(2.5rem,5.6vw,5.75rem)] leading-[1] font-light tracking-[-.035em] md:px-10 md:pb-14">
-                <span data-intro-line class="block">Caminos que ni sabía</span>
-                <span data-intro-line class="block">que existían.</span>
-            </h1>
+            {{-- Texto sobre la foto. Cada bloque sale de la niebla con el scroll (data-intro-line, story.js → intro) --}}
+            <div class="absolute inset-x-0 bottom-0">
+                <div class="{{ $wrap }} pb-10 md:pb-14">
+                    <div class="max-w-[860px]">
+                        <p data-intro-line class="kicker">Fotografía y rutas por Bolivia</p>
+                        <h1 class="mt-4 text-[clamp(2.125rem,5.6vw,5.75rem)] leading-[1] font-light tracking-[-.035em]">
+                            <span data-intro-line class="block">Caminos que ni sabía</span>
+                            <span data-intro-line class="block">que existían.</span>
+                        </h1>
+                        <p data-intro-line class="mt-5 text-[clamp(1.125rem,1.6vw,1.5rem)] leading-[1.4] font-light text-paper/85">Experimenta Bolivia conmigo.</p>
+                        <div data-intro-line class="mt-8 flex flex-wrap gap-3">
+                            <a href="#ciudades" class="inline-flex items-center gap-2 rounded-full border border-paper bg-paper px-[28px] py-[11px] text-base text-ink transition-[background-color,color,scale] duration-200 ease-out hover:bg-transparent hover:text-paper active:scale-[.97]">
+                                Empezar el viaje
+                            </a>
+                            <a href="#experimenta" class="inline-flex items-center gap-2 rounded-full border border-paper/40 px-[28px] py-[11px] text-base transition-[background-color,color,border-color,scale] duration-200 ease-out hover:border-paper hover:bg-paper hover:text-ink active:scale-[.97]">
+                                Ver rutas conmigo
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -305,9 +346,9 @@
                 @endforeach
             </div>
 
-            <div id="archiveGrid" class="mt-12 columns-2 gap-3 md:columns-3 lg:columns-4">
+            <div id="archiveGrid" data-lb-group class="mt-12 columns-2 gap-3 md:columns-3 lg:columns-4">
                 @foreach ($archive as $photo)
-                    <button type="button" data-archive-item data-cat="{{ $photo['category'] }}"
+                    <button type="button" data-archive-item data-lb-item data-cat="{{ $photo['category'] }}"
                             data-full="/img/web/{{ $photo['id'] }}-{{ last($photo['widths']) }}.webp"
                             data-caption="{{ $photo['caption'] }}" data-alt="{{ $photo['alt'] }}"
                             aria-label="Ampliar: {{ $photo['caption'] }}"
@@ -347,6 +388,9 @@
     </section>
 
     @include('partials.rutas')
+
+    <!-- TESTIMONIOS: gente que hizo las rutas con Marco (mockup v2) -->
+    @include('partials.testimonios')
 
     <!-- 10 · CIERRE: contacto sobre el salar -->
     @php $cta = $p->photo($story['cta']); @endphp
@@ -391,45 +435,9 @@
 
     </div>{{-- /#page --}}
 
-    <!-- LIGHTBOX del archivo -->
-    <div id="lightbox" role="dialog" aria-modal="true" aria-label="Foto ampliada"
-         class="fixed inset-0 z-[2000] hidden flex-col bg-ink text-paper [&.open]:flex">
-        <div class="flex items-center justify-between px-4 py-4 md:px-8 md:py-6">
-            <span></span>
-            <button type="button" id="lbClose"
-                    class="rounded-full border border-paper/30 px-5 py-2 text-caption transition-[border-color,background-color,color] duration-150 ease-out hover:border-paper hover:bg-paper hover:text-ink">Cerrar</button>
-        </div>
-        <div class="flex min-h-0 flex-1 items-center justify-center px-4 md:px-8">
-            <img id="lbImg" src="" alt="" class="max-h-full max-w-full animate-lb-in object-contain">
-        </div>
-        <div class="flex items-center justify-between gap-4 px-4 py-4 md:px-8 md:py-6">
-            <p id="lbCaption" class="text-base font-light"></p>
-            <div class="flex gap-3">
-                <button type="button" id="lbPrev" aria-label="Foto anterior"
-                        class="rounded-full border border-paper/30 px-6 py-2 text-base transition-[border-color,background-color,color,scale] duration-150 ease-out hover:border-paper hover:bg-paper hover:text-ink active:scale-[.97]">&#8592;</button>
-                <button type="button" id="lbNext" aria-label="Foto siguiente"
-                        class="rounded-full border border-paper/30 px-6 py-2 text-base transition-[border-color,background-color,color,scale] duration-150 ease-out hover:border-paper hover:bg-paper hover:text-ink active:scale-[.97]">&#8594;</button>
-            </div>
-        </div>
-    </div>
+    @include('partials.lightbox')
 
     <script>
-    const page = document.getElementById('page');
-
-    // ── NAV: tinta según la banda que pasa por debajo ──
-    const nav = document.getElementById('mainNav');
-    const bands = [...document.querySelectorAll('[data-nav]')];
-    let navTicking = false;
-    function updateNav(){
-        navTicking = false;
-        const y = nav.offsetHeight / 2;
-        const band = bands.find(b => { const r = b.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
-        if (band) nav.dataset.theme = band.dataset.nav;
-    }
-    addEventListener('scroll', () => { if (!navTicking) { navTicking = true; requestAnimationFrame(updateNav); } }, { passive: true });
-    addEventListener('resize', updateNav, { passive: true });
-    updateNav();
-
     // ── ARCHIVO: filtros y "ver más" ──
     const items = [...document.querySelectorAll('[data-archive-item]')];
     const filters = document.querySelectorAll('[data-archive-filter]');
@@ -452,49 +460,6 @@
     }));
     more.addEventListener('click', () => { shown += PAGE; renderArchive(); });
 
-    // ── LIGHTBOX ──
-    const lightbox = document.getElementById('lightbox');
-    const lbImg = document.getElementById('lbImg');
-    const lbCaption = document.getElementById('lbCaption');
-    const visible = () => items.filter(el => !el.hidden);
-    let lbIdx = 0, lastFocus = null;
-
-    function showLb(i){
-        const list = visible(); if (!list.length) return;
-        lbIdx = (i + list.length) % list.length;
-        const el = list[lbIdx];
-        lbImg.src = el.dataset.full;
-        lbImg.alt = el.dataset.alt;
-        lbImg.style.animation = 'none'; void lbImg.getBoundingClientRect(); lbImg.style.animation = '';
-        lbCaption.textContent = el.dataset.caption;
-    }
-    function openLb(el){
-        lastFocus = document.activeElement;
-        showLb(visible().indexOf(el));
-        lightbox.classList.add('open');
-        page.inert = true;
-        document.body.style.overflow = 'hidden';
-        window.lenis?.stop();
-        document.getElementById('lbClose').focus();
-    }
-    function closeLb(){
-        if (!lightbox.classList.contains('open')) return;
-        lightbox.classList.remove('open');
-        page.inert = false;
-        document.body.style.overflow = '';
-        window.lenis?.start();
-        lastFocus?.focus();
-    }
-    items.forEach(el => el.addEventListener('click', () => openLb(el)));
-    document.getElementById('lbClose').addEventListener('click', closeLb);
-    document.getElementById('lbPrev').addEventListener('click', () => showLb(lbIdx - 1));
-    document.getElementById('lbNext').addEventListener('click', () => showLb(lbIdx + 1));
-    document.addEventListener('keydown', e => {
-        if (!lightbox.classList.contains('open')) return;
-        if (e.key === 'Escape') closeLb();
-        if (e.key === 'ArrowRight') showLb(lbIdx + 1);
-        if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
-    });
     </script>
 
 </body>

@@ -48,6 +48,7 @@ export function initStory() {
         drift();
         stack();
         lines();
+        hitos();
         reveals();
 
         ScrollTrigger.refresh();
@@ -221,6 +222,18 @@ function lines() {
             yPercent: 0, duration: 0.8, ease: GLIDE, stagger: 0.08,
             scrollTrigger: { trigger: block, start: 'top 75%' },
         });
+    });
+}
+
+// Página de ruta: la línea de hitos se dibuja mientras se lee el recorrido
+function hitos() {
+    gsap.utils.toArray('[data-hitos]').forEach((list) => {
+        const tl = gsap.timeline({
+            scrollTrigger: { trigger: list.closest('section'), start: 'top 65%', end: 'bottom 75%', scrub: true },
+            defaults: { ease: 'none' },
+        });
+        // un tramo detrás de otro, de punto a punto
+        list.querySelectorAll('[data-hitos-seg]').forEach((seg) => tl.fromTo(seg, { scaleY: 0 }, { scaleY: 1 }));
     });
 }
 

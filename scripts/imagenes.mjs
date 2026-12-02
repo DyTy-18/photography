@@ -2,7 +2,8 @@
 // resources/data/photos.json con lo que la vista necesita de cada una.
 //
 // Uso: node scripts/imagenes.mjs
-// Origen: resources/data/inventario.json (ver scripts/inventario-a-json.py)
+// Origen: resources/data/inventario.json (ver scripts/inventario-a-json.py) y
+// resources/data/extra.json (fotos que no están en el xlsx: rutas y testimonios del cliente).
 // Salida: public/img/web/<ID>-<ancho>.avif|webp. Es incremental: no rehace lo que ya existe.
 
 import fs from 'node:fs/promises';
@@ -12,6 +13,7 @@ import sharp from 'sharp';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/(\w:)/, '$1')), '..');
 const OUT = path.join(ROOT, 'public', 'img', 'web');
 const inventario = JSON.parse(await fs.readFile(path.join(ROOT, 'resources', 'data', 'inventario.json'), 'utf8'));
+const extra = JSON.parse(await fs.readFile(path.join(ROOT, 'resources', 'data', 'extra.json'), 'utf8'));
 
 const STORY_WIDTHS = [640, 1280, 1920, 2560];
 const ARCHIVE_WIDTHS = [480, 960, 1600];
@@ -54,7 +56,7 @@ async function processPhoto(p, kind) {
 }
 
 // Pocas en paralelo: los originales del dron pesan hasta 30 MB
-const jobs = [...story.map(p => [p, 'story']), ...archive.map(p => [p, 'archive'])];
+const jobs = [...story.map(p => [p, 'story']), ...extra.map(p => [p, 'story']), ...archive.map(p => [p, 'archive'])];
 const result = {};
 let done = 0;
 async function worker() {
@@ -65,10 +67,10 @@ async function worker() {
         } catch (e) {
             console.error(`✗ ${p.id} ${p.file}: ${e.message}`);
         }
-        if (++done % 10 === 0) console.log(`${done}/${story.length + archive.length}`);
+        if (++done % 10 === 0) console.log(`${done}/${story.length + extra.length + archive.length}`);
     }
 }
 await Promise.all(Array.from({ length: 3 }, worker));
 
 await fs.writeFile(path.join(ROOT, 'resources', 'data', 'photos.json'), JSON.stringify(result, null, 1));
-console.log(`Listo: ${Object.keys(result).length} fotos (${story.length} storyboard, ${archive.length} archivo)`);
+console.log(`Listo: ${Object.keys(result).length} fotos (${story.length} storyboard, ${extra.length} extra, ${archive.length} archivo)`);

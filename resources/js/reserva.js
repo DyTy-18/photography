@@ -1,21 +1,22 @@
-// Popup de rutas (#rutaModal): carrusel de fotos de la ruta + formulario de reserva.
-// El formulario guarda el lead y abre WhatsApp con el mensaje ya escrito (no hay correo).
-// Se envía por fetch y los errores aparecen junto a cada campo.
+// Formulario de reserva (#reservaForm, partials/reserva-form): guarda el lead y abre WhatsApp
+// con el mensaje ya escrito (no hay correo). Se envía por fetch y los errores aparecen junto a
+// cada campo. Vive dentro del popup de rutas (#rutaModal) o suelto en la página de cada ruta.
 
 export function initReserva() {
-    const modal = document.getElementById('rutaModal');
     const form = document.getElementById('reservaForm');
-    if (!modal || !form) return;
+    if (!form) return;
+    const reserva = initForm(form);
+    const modal = document.getElementById('rutaModal');
+    if (modal) initModal(modal, reserva);
+}
 
+// Popup de rutas: carrusel de fotos de la ruta + el formulario
+function initModal(modal, reserva) {
     const fotos = document.getElementById('rmFotos');
     const count = document.getElementById('rmCount');
     const prev = document.getElementById('rmPrev');
     const next = document.getElementById('rmNext');
     const panel = document.getElementById('rmPanel');
-    const ok = document.getElementById('reservaOk');
-    const wa = document.getElementById('reservaWa');
-    const general = document.getElementById('reservaError');
-    const submit = form.querySelector('[type="submit"]');
     let lastFocus = null;
     let slugActual = null;
     const base = modal.dataset.share; // https://.../rutas
@@ -35,11 +36,7 @@ export function initReserva() {
         updateCarousel();
 
         // Formulario limpio cada vez, con la ruta del popup ya elegida
-        form.hidden = false;
-        ok.hidden = true;
-        general.hidden = true;
-        clearAll();
-        form.elements.ruta.value = slug;
+        reserva.reset(slug);
 
         lastFocus = trigger;
         slugActual = slug;
@@ -190,6 +187,16 @@ export function initReserva() {
         btn.addEventListener('click', () => open(btn.dataset.ruta, btn));
     });
 
+    // /rutas/{slug}: el enlace compartido abre directamente el popup de esa ruta
+    if (modal.dataset.open) open(modal.dataset.open, null);
+}
+
+function initForm(form) {
+    const ok = document.getElementById('reservaOk');
+    const wa = document.getElementById('reservaWa');
+    const general = document.getElementById('reservaError');
+    const submit = form.querySelector('[type="submit"]');
+
     // ── Errores por campo ──
     form.addEventListener('input', (e) => clearError(e.target.name));
 
@@ -264,6 +271,13 @@ export function initReserva() {
         }
     });
 
-    // /rutas/{slug}: el enlace compartido abre directamente el popup de esa ruta
-    if (modal.dataset.open) open(modal.dataset.open, null);
+    return {
+        reset(slug) {
+            form.hidden = false;
+            ok.hidden = true;
+            general.hidden = true;
+            clearAll();
+            form.elements.ruta.value = slug;
+        },
+    };
 }

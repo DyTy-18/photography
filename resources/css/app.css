@@ -21,6 +21,7 @@
     --color-gray-dark: #8f8f8a;  /* texto secundario sobre ink (6:1) */
     --color-rule-light: #d8d6cf; /* líneas finas sobre paper (decoración) */
     --color-rule-dark: #2a2a28;  /* líneas finas sobre ink (decoración) */
+    --color-salmon: #e7b9a9;     /* del mockup v2: solo los kickers sobre foto/ink (11:1 sobre ink) */
 
     /* Escala tipográfica: susurro grande, etiqueta pequeña */
     --text-caption: 0.75rem;
@@ -82,6 +83,16 @@
             transition-duration: 1ms !important;
         }
     }
+}
+
+/* Kicker: la línea pequeña sobre un titular (mockup v2: mayúsculas espaciadas en salmón) */
+@utility kicker {
+    font-size: var(--text-caption);
+    line-height: var(--text-caption--line-height);
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-salmon);
 }
 
 @layer components {

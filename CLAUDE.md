@@ -5,12 +5,19 @@ Bolivia, Argentina y Chile.
 
 ## Stack
 
-- Laravel 12 (PHP 8.2+). Rutas en `routes/web.php`: `/` (`welcome`), `/rutas` y `/rutas/{slug}`
-  (`rutas`, abre el popup de esa ruta; es el enlace para compartir) y `POST /solicitudes`.
+- Laravel 12 (PHP 8.2+). Rutas en `routes/web.php`: `/` (`welcome`), `/rutas` (`rutas`),
+  `/rutas/{slug}` y `POST /solicitudes`. `/rutas/{slug}` es el enlace para compartir: si la ruta
+  está `lista` es su página propia (`ruta.blade.php`); si está en preparación, abre su popup.
   El middleware `GuardarOrigen` guarda UTM/referrer en la sesión en las páginas GET.
+- SEO: `/sitemap.xml` (portada, `/rutas` y las rutas `lista`, con sus fotos) y `public/robots.txt`.
+  Las rutas en preparación tienen canonical a `/rutas`. En producción las URLs absolutas salen de
+  `APP_URL` (`AppServiceProvider`), así que en Dokploy tiene que ser `https://markualko.com`.
 - Vista: `resources/views/welcome.blade.php` con Tailwind 4 (tokens en `resources/css/app.css`)
   y componentes en `resources/views/components/` (`picture`, `chapter`, `section-label`, `nav`).
-  Partials compartidos por las dos páginas en `resources/views/partials/` (`rutas`, `footer`, `meta`).
+  Partials compartidos en `resources/views/partials/` (`rutas`, `reserva-form`, `lightbox`,
+  `footer`, `meta`). JS en `resources/js/`: `story` (scroll), `nav` (tinta de la barra según
+  `data-nav`), `lightbox` (`[data-lb-item]`, agrupados por `[data-lb-group]`) y `reserva`
+  (formulario, suelto o dentro del popup).
 - Secciones enlazables: `/#experimenta` (rutas), `/#archivo`, `/#sobre-mi`, `/#contacto`...
   `story.js` respeta el hash al cargar y lo escribe en la URL al hacer clic en el menú.
 - Animaciones de scroll: GSAP 3 + ScrollTrigger y Lenis, en `resources/js/story.js`. La neblina
@@ -30,6 +37,9 @@ Bolivia, Argentina y Chile.
 - Storyboard (qué foto va en cada capítulo y con qué efecto): `config/story.php`.
   `app/Support/Portfolio.php` junta los tres. El archivo son el resto de fotos sin duplicados ni
   descartes.
+- Fotos que no vienen del xlsx (rutas y testimonios del cliente): originales en
+  `public/img/galeria/extra/`, listadas en `resources/data/extra.json`. `imagenes.mjs` las procesa
+  y `Portfolio` las expone por ID, pero no entran al archivo.
 - Si cambia el xlsx: volver a correr los dos scripts.
 
 ## Requisitos del proyecto
@@ -39,7 +49,9 @@ Bolivia, Argentina y Chile.
 - Contacto = captura de leads: formulario + WhatsApp + parámetros UTM. No usar `mailto:`
   ni Formspree como solución de contacto.
 - Sin créditos de plantillas o herramientas en el footer público.
-- Rutas y reservas: las rutas se editan en `config/rutas.php` (sin precios). El formulario
+- Rutas y reservas: las rutas se editan en `config/rutas.php` (sin precios; ver el comentario
+  de cabecera: grupo, estado, región, dificultad 1-5). Testimonios en `config/testimonios.php`.
+  Los slugs anteriores redirigen con 301 en `routes/web.php`. El formulario
   `#reservar` hace POST a `/solicitudes` (`SolicitudController`), guarda el lead en la tabla
   `solicitudes` con los UTM de la visita y abre WhatsApp (`WHATSAPP_NUMBER`) con el mensaje
   ya escrito. Sin correo: todo el contacto va por WhatsApp. En producción hace falta
