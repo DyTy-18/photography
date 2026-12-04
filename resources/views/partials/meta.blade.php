@@ -1,6 +1,9 @@
-{{-- Descripción y vista previa al compartir (WhatsApp, Instagram, Facebook...). Variables: $title, $description, $image, $canonical; opcional $ogUrl (si el enlace compartido no es el canonical). --}}
+{{-- Descripción y vista previa al compartir (WhatsApp, Instagram, Facebook...). Variables: $title, $description, $image, $canonical; opcional $ogUrl (si el enlace compartido no es el canonical) y $noindex (páginas con texto provisional). --}}
 <meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ $canonical }}">
+@if ($noindex ?? false)
+    <meta name="robots" content="noindex">
+@endif
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

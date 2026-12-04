@@ -62,8 +62,8 @@
     <div id="page">
 
     <!-- NAV: barra sólida del mockup v2; subraya la sección que se está viendo (nav.js) -->
-    <x-nav home="#inicio" :soloEscritorio="['#ciudades', '#sobre-mi']" :links="[
-        '#ciudades' => 'Viaje', '#experimenta' => 'Rutas', '#archivo' => 'Archivo', '#sobre-mi' => 'Sobre mí', '#contacto' => 'Contacto',
+    <x-nav home="#inicio" :soloEscritorio="['#ciudades', '#blog', '#sobre-mi']" :links="[
+        '#ciudades' => 'Viaje', '#experimenta' => 'Rutas', '#blog' => 'Blog', '#archivo' => 'Archivo', '#sobre-mi' => 'Sobre mí', '#contacto' => 'Contacto',
     ]" />
 
     <main>
@@ -391,6 +391,9 @@
 
     <!-- TESTIMONIOS: gente que hizo las rutas con Marco (mockup v2) -->
     @include('partials.testimonios')
+
+    <!-- BLOG: los tres relatos más nuevos; la lista completa está en /blog -->
+    @include('partials.blog')
 
     <!-- 10 · CIERRE: contacto sobre el salar -->
     @php $cta = $p->photo($story['cta']); @endphp

@@ -58,8 +58,8 @@
 
     <div id="page">
 
-    <x-nav home="/" actual="/rutas" :cta="['#reservar', 'Reservar']" :soloEscritorio="['/#ciudades', '/#archivo', '/#sobre-mi']" :links="[
-        '/#ciudades' => 'Viaje', '/rutas' => 'Rutas', '/#archivo' => 'Archivo', '/#sobre-mi' => 'Sobre mí',
+    <x-nav home="/" actual="/rutas" :cta="['#reservar', 'Reservar']" :soloEscritorio="['/#ciudades', '/blog', '/#archivo', '/#sobre-mi']" :links="[
+        '/#ciudades' => 'Viaje', '/rutas' => 'Rutas', '/blog' => 'Blog', '/#archivo' => 'Archivo', '/#sobre-mi' => 'Sobre mí',
     ]" />
 
     <main>

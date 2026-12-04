@@ -6,10 +6,10 @@ Bolivia, Argentina y Chile.
 ## Stack
 
 - Laravel 12 (PHP 8.2+). Rutas en `routes/web.php`: `/` (`welcome`), `/rutas` (`rutas`),
-  `/rutas/{slug}` y `POST /solicitudes`. `/rutas/{slug}` es el enlace para compartir: si la ruta
+  `/rutas/{slug}`, `/blog` (`blog`), `/blog/{slug}` (`post`) y `POST /solicitudes`. `/rutas/{slug}` es el enlace para compartir: si la ruta
   está `lista` es su página propia (`ruta.blade.php`); si está en preparación, abre su popup.
   El middleware `GuardarOrigen` guarda UTM/referrer en la sesión en las páginas GET.
-- SEO: `/sitemap.xml` (portada, `/rutas` y las rutas `lista`, con sus fotos) y `public/robots.txt`.
+- SEO: `/sitemap.xml` (portada, `/rutas`, las rutas `lista` y los relatos del blog que no son de ejemplo, con sus fotos) y `public/robots.txt`.
   Las rutas en preparación tienen canonical a `/rutas`. En producción las URLs absolutas salen de
   `APP_URL` (`AppServiceProvider`), así que en Dokploy tiene que ser `https://markualko.com`.
 - Vista: `resources/views/welcome.blade.php` con Tailwind 4 (tokens en `resources/css/app.css`)
@@ -56,6 +56,9 @@ Bolivia, Argentina y Chile.
   `solicitudes` con los UTM de la visita y abre WhatsApp (`WHATSAPP_NUMBER`) con el mensaje
   ya escrito. Sin correo: todo el contacto va por WhatsApp. En producción hace falta
   `php artisan migrate`.
+- Blog: relatos en `config/blog.php` (ver su cabecera), leídos con `app/Support/Blog.php`. La portada
+  muestra los tres más nuevos (`partials/blog`, `#blog`). Los marcados `'ejemplo' => true` son
+  provisionales: llevan noindex y no entran al sitemap.
 
 ## Skills del proyecto
 

@@ -29,8 +29,8 @@
 
     <div id="page">
 
-    <x-nav home="/" theme="light" actual="/rutas" :soloEscritorio="['/#ciudades', '/#archivo', '/#sobre-mi']" :links="[
-        '/#ciudades' => 'Viaje', '/rutas' => 'Rutas', '/#archivo' => 'Archivo', '/#sobre-mi' => 'Sobre mí', '/#contacto' => 'Contacto',
+    <x-nav home="/" theme="light" actual="/rutas" :soloEscritorio="['/#ciudades', '/blog', '/#archivo', '/#sobre-mi']" :links="[
+        '/#ciudades' => 'Viaje', '/rutas' => 'Rutas', '/blog' => 'Blog', '/#archivo' => 'Archivo', '/#sobre-mi' => 'Sobre mí', '/#contacto' => 'Contacto',
     ]" />
 
     <main>
