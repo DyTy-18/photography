@@ -5,6 +5,7 @@
 // Origen: resources/data/inventario.json (ver scripts/inventario-a-json.py) y
 // resources/data/extra.json (fotos que no están en el xlsx: rutas y testimonios del cliente).
 // Salida: public/img/web/<ID>-<ancho>.avif|webp. Es incremental: no rehace lo que ya existe.
+// Con --forzar rehace todo (al cambiar calidad o anchos) y borra las versiones que ya no se usan.
 
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -15,8 +16,12 @@ const OUT = path.join(ROOT, 'public', 'img', 'web');
 const inventario = JSON.parse(await fs.readFile(path.join(ROOT, 'resources', 'data', 'inventario.json'), 'utf8'));
 const extra = JSON.parse(await fs.readFile(path.join(ROOT, 'resources', 'data', 'extra.json'), 'utf8'));
 
-const STORY_WIDTHS = [640, 1280, 1920, 2560];
-const ARCHIVE_WIDTHS = [480, 960, 1600];
+// Tamaños y calidad pensados para pantalla, no para imprimir: lo publicado no sirve para venderse
+const STORY_WIDTHS = [640, 1280, 1920];
+const ARCHIVE_WIDTHS = [480, 960, 1400];
+const WEBP_QUALITY = 65;
+const AVIF_QUALITY = 40;
+const FORZAR = process.argv.includes('--forzar');
 const PANO_HEIGHTS = [1000, 2000]; // la panorámica se recorre en horizontal: manda la altura
 
 // Qué se publica: el storyboard entero y, en el archivo, todo lo demás menos duplicados y descartes
@@ -47,8 +52,8 @@ async function processPhoto(p, kind) {
     for (const width of widths) {
         const base = path.join(OUT, `${p.id}-${width}`);
         const pipeline = () => sharp(src, { limitInputPixels: false }).rotate().resize({ width, withoutEnlargement: true });
-        if (!(await exists(base + '.webp'))) await pipeline().webp({ quality: 78 }).toFile(base + '.webp');
-        if (!(await exists(base + '.avif'))) await pipeline().avif({ quality: 52, effort: 4 }).toFile(base + '.avif');
+        if (FORZAR || !(await exists(base + '.webp'))) await pipeline().webp({ quality: WEBP_QUALITY }).toFile(base + '.webp');
+        if (FORZAR || !(await exists(base + '.avif'))) await pipeline().avif({ quality: AVIF_QUALITY, effort: 4 }).toFile(base + '.avif');
     }
 
     const { dominant } = await sharp(src).rotate().resize(64).stats();
@@ -58,19 +63,28 @@ async function processPhoto(p, kind) {
 // Pocas en paralelo: los originales del dron pesan hasta 30 MB
 const jobs = [...story.map(p => [p, 'story']), ...extra.map(p => [p, 'story']), ...archive.map(p => [p, 'archive'])];
 const result = {};
-let done = 0;
+let done = 0, errores = 0;
 async function worker() {
     while (jobs.length) {
         const [p, kind] = jobs.shift();
         try {
             result[p.id] = await processPhoto(p, kind);
         } catch (e) {
+            errores++;
             console.error(`✗ ${p.id} ${p.file}: ${e.message}`);
         }
         if (++done % 10 === 0) console.log(`${done}/${story.length + extra.length + archive.length}`);
     }
 }
 await Promise.all(Array.from({ length: 3 }, worker));
+
+// Si alguna foto falló no se borra nada: sus versiones viejas siguen haciendo falta
+if (FORZAR && !errores) {
+    const usados = new Set(Object.values(result).flatMap(r => r.widths.flatMap(w => [`${r.id}-${w}.webp`, `${r.id}-${w}.avif`])));
+    const sobran = (await fs.readdir(OUT)).filter(f => !usados.has(f));
+    await Promise.all(sobran.map(f => fs.unlink(path.join(OUT, f))));
+    if (sobran.length) console.log(`Borradas ${sobran.length} versiones que ya no se usan`);
+}
 
 await fs.writeFile(path.join(ROOT, 'resources', 'data', 'photos.json'), JSON.stringify(result, null, 1));
 console.log(`Listo: ${Object.keys(result).length} fotos (${story.length} storyboard, ${extra.length} extra, ${archive.length} archivo)`);
