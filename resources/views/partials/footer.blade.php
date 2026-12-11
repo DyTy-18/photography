@@ -9,7 +9,7 @@
         </div>
     </footer>
 
-    <!-- WHATSAPP FLOTANTE — el número sale de WHATSAPP_NUMBER (config/contacto.php) -->
+    <!-- WHATSAPP FLOTANTE — el número sale de config/contacto.php -->
     <a href="https://wa.me/{{ config('contacto.whatsapp') }}" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp" data-wa
        class="fixed right-4 bottom-4 z-[500] flex size-14 items-center justify-center rounded-full border border-paper/25 bg-ink text-paper transition-[background-color,color,scale,opacity,translate] duration-300 ease-out hover:bg-paper hover:text-ink active:scale-[.97] md:right-8 md:bottom-8">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

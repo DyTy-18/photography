@@ -42,8 +42,8 @@
                 'description' => 'Fotógrafo boliviano de viajes y montaña. Organiza rutas por Bolivia.',
                 'nationality' => ['@type' => 'Country', 'name' => 'Bolivia'],
                 'homeLocation' => ['@type' => 'Country', 'name' => 'Bolivia'],
-                'telephone' => '+59174850344',
-                'email' => 'marco.alvarez86@icloud.com',
+                'telephone' => '+'.config('contacto.whatsapp'),
+                'email' => config('contacto.email'),
                 'url' => url('/'),
                 'image' => url('/img/profile/foto_mark.jpeg'),
                 'sameAs' => ['https://www.instagram.com/markualko'],
@@ -417,6 +417,7 @@
                         El mejor lugar para colaborar o hacer una consulta es por mensaje directo.
                     </p>
                     <p class="mt-6 text-base">@markualko</p>
+                    <p class="mt-2 text-base"><a href="mailto:{{ config('contacto.email') }}" class="text-paper/80 underline underline-offset-4 transition-opacity duration-200 ease-out hover:opacity-60">{{ config('contacto.email') }}</a></p>
                 </div>
                 <ul class="md:col-span-7 md:col-start-6" data-reveal=".1">
                     @foreach ([

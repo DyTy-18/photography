@@ -53,8 +53,8 @@ Bolivia, Argentina y Chile.
   de cabecera: grupo, estado, región, dificultad 1-5). Testimonios en `config/testimonios.php`.
   Los slugs anteriores redirigen con 301 en `routes/web.php`. El formulario
   `#reservar` hace POST a `/solicitudes` (`SolicitudController`), guarda el lead en la tabla
-  `solicitudes` con los UTM de la visita y abre WhatsApp (`WHATSAPP_NUMBER`) con el mensaje
-  ya escrito. Sin correo: todo el contacto va por WhatsApp. En producción hace falta
+  `solicitudes` con los UTM de la visita y abre WhatsApp (número fijo en `config/contacto.php`) con el mensaje
+  ya escrito. El correo de Marco sale en `#contacto` con enlace `mailto:` (pedido por el cliente; `config/contacto.php`), pero los leads van por el formulario y WhatsApp. En producción hace falta
   `php artisan migrate`.
 - Blog: relatos en `config/blog.php` (ver su cabecera), leídos con `app/Support/Blog.php`. La portada
   muestra los tres más nuevos (`partials/blog`, `#blog`). Los marcados `'ejemplo' => true` son
