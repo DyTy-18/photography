@@ -1,7 +1,8 @@
 {{--
     Tarjeta de un relato (portada, /blog y "Más relatos"). Toda la tarjeta es clicable: el enlace
-    del título se estira sobre ella con after:inset-0. Variables: $post, $p; opcionales $h
-    (etiqueta del título), $sizes y $tone (light = sobre paper, dark = sobre ink).
+    "Leer el relato" se estira sobre ella con after:inset-0, como "Ver la ruta" en las rutas.
+    Variables: $post, $p; opcionales $h (etiqueta del título), $sizes y $tone (light = sobre
+    paper, dark = sobre ink).
 --}}
 @php
     $h ??= 'h3';
@@ -22,14 +23,12 @@
     <p class="mt-6 text-caption {{ $sub }}">
         {{ $post['categoria'] }} · <time datetime="{{ $post['fecha'] }}">{{ $post['fecha_legible'] }}</time> · {{ $post['lectura'] }} min
     </p>
-    <{{ $h }} class="mt-3 text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.1] font-light tracking-[-.02em]">
-        <a href="{{ route('blog.post', $post['slug']) }}" class="after:absolute after:inset-0">{{ $post['titulo'] }}</a>
-    </{{ $h }}>
+    <{{ $h }} class="mt-3 text-[clamp(1.5rem,2.4vw,2rem)] leading-[1.1] font-light tracking-[-.02em]">{{ $post['titulo'] }}</{{ $h }}>
     <p class="mt-4 max-w-[42ch] text-base leading-[1.6] {{ $sub }}">{{ $post['resumen'] }}</p>
-    <span aria-hidden="true" @class([
-        'mt-6 inline-flex items-baseline gap-2 self-start border-b pb-1 text-base transition-opacity duration-200 ease-out group-hover:opacity-60',
+    <a href="{{ route('blog.post', $post['slug']) }}" @class([
+        'mt-6 inline-flex items-baseline gap-2 self-start border-b pb-1 text-base transition-opacity duration-200 ease-out after:absolute after:inset-0 group-hover:opacity-60',
         'border-ink' => $tone === 'light', 'border-paper' => $tone === 'dark',
     ])>
-        Leer el relato <span class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
-    </span>
+        Leer el relato <span class="sr-only">{{ $post['titulo'] }}</span><span aria-hidden="true" class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
+    </a>
 </article>

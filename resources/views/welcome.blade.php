@@ -15,10 +15,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Fotografía y rutas por Bolivia · MarKual</title>
+    <title>MarKual (@markualko) · Fotógrafo de viajes en Bolivia</title>
     @include('partials.meta', [
-        'title' => 'Fotografía y rutas por Bolivia · MarKual',
-        'description' => 'Fotos y vídeo de viajes por Bolivia, Argentina y Chile. Salar de Uyuni, Huayna Potosí, Sajama y otras rutas para recorrer Bolivia con Marco.',
+        'title' => 'MarKual (@markualko) · Fotógrafo de viajes en Bolivia',
+        'description' => 'Marco (@markualko), fotógrafo boliviano. Fotos y vídeo de viajes por Bolivia, Argentina y Chile, y rutas por el Salar de Uyuni, Huayna Potosí y Sajama.',
         'canonical' => url('/'),
         'image' => $p->ogImage($story['hero']['desktop']),
     ])
@@ -39,10 +39,15 @@
                 'name' => 'Marco',
                 'alternateName' => 'markualko',
                 'jobTitle' => 'Fotógrafo de viajes',
+                'description' => 'Fotógrafo boliviano de viajes y montaña. Organiza rutas por Bolivia.',
+                'nationality' => ['@type' => 'Country', 'name' => 'Bolivia'],
+                'homeLocation' => ['@type' => 'Country', 'name' => 'Bolivia'],
+                'telephone' => '+59174850344',
+                'email' => 'marco.alvarez86@icloud.com',
                 'url' => url('/'),
                 'image' => url('/img/profile/foto_mark.jpeg'),
                 'sameAs' => ['https://www.instagram.com/markualko'],
-                'knowsAbout' => ['Fotografía de viajes', 'Vídeo', 'Montañismo', 'Bolivia'],
+                'knowsAbout' => ['Fotografía de viajes', 'Fotografía de paisaje', 'Vídeo', 'Montañismo', 'Bolivia', 'Salar de Uyuni'],
             ],
         ],
     ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}</script>

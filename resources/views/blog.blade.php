@@ -37,12 +37,7 @@
         <section data-nav="light" class="bg-paper pb-24 text-ink md:pb-38">
             <div class="{{ $wrap }} pt-36 md:pt-48">
                 <p class="text-caption">Blog</p>
-                <div class="mt-10 grid gap-y-8 md:grid-cols-12 md:gap-x-8">
-                    <h1 class="max-w-[14ch] text-statement font-light md:col-span-7" data-reveal>Relatos del camino.</h1>
-                    <p class="max-w-[42ch] text-base leading-[1.6] text-gray-light md:col-span-4 md:col-start-9 md:self-end" data-reveal=".1">
-                        Lo que no entra en una foto: cómo llegué, qué salió mal, qué llevar y qué haría distinto la próxima vez.
-                    </p>
-                </div>
+                <h1 class="mt-10 max-w-[14ch] text-statement font-light" data-reveal>Relatos del camino.</h1>
 
                 @if ($destacado)
                     {{-- El más nuevo, a lo ancho: foto grande a la izquierda y el texto abajo a la derecha --}}
@@ -58,13 +53,11 @@
                             <p class="text-caption text-gray-light">
                                 {{ $destacado['categoria'] }} · <time datetime="{{ $destacado['fecha'] }}">{{ $destacado['fecha_legible'] }}</time> · {{ $destacado['lectura'] }} min
                             </p>
-                            <h2 class="mt-3 text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.05] font-light tracking-[-.025em]">
-                                <a href="{{ route('blog.post', $destacado['slug']) }}" class="after:absolute after:inset-0">{{ $destacado['titulo'] }}</a>
-                            </h2>
+                            <h2 class="mt-3 text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.05] font-light tracking-[-.025em]">{{ $destacado['titulo'] }}</h2>
                             <p class="mt-4 max-w-[42ch] text-base leading-[1.6] text-gray-light">{{ $destacado['resumen'] }}</p>
-                            <span aria-hidden="true" class="mt-6 inline-flex items-baseline gap-2 border-b border-ink pb-1 text-base transition-opacity duration-200 ease-out group-hover:opacity-60">
-                                Leer el relato <span class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
-                            </span>
+                            <a href="{{ route('blog.post', $destacado['slug']) }}" class="mt-6 inline-flex items-baseline gap-2 border-b border-ink pb-1 text-base transition-opacity duration-200 ease-out after:absolute after:inset-0 group-hover:opacity-60">
+                                Leer el relato <span class="sr-only">{{ $destacado['titulo'] }}</span><span aria-hidden="true" class="inline-block transition-transform duration-200 ease-out group-hover:translate-x-1">→</span>
+                            </a>
                         </div>
                     </article>
                 @endif
